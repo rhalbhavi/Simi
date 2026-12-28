@@ -167,6 +167,9 @@ abstract final class AppTheme {
         iconColor: const WidgetStatePropertyAll(ink),
         iconSize: const WidgetStatePropertyAll(standardIconSize),
         textStyle: const WidgetStatePropertyAll(_buttonTextStyle),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
         overlayColor: WidgetStatePropertyAll(ink.withValues(alpha: 0.08)),
         minimumSize: const WidgetStatePropertyAll(Size(56, 56)),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
@@ -179,6 +182,7 @@ abstract final class AppTheme {
         iconColor: ink,
         iconSize: standardIconSize,
         textStyle: _buttonTextStyle,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         elevation: 0,
         minimumSize: const Size(56, 56),
         shape: const StadiumBorder(),
@@ -191,6 +195,7 @@ abstract final class AppTheme {
             iconColor: ink,
             iconSize: standardIconSize,
             textStyle: _buttonTextStyle,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             side: const BorderSide(color: cardBorder, width: 1.5),
             minimumSize: const Size(56, 52),
             shape: const StadiumBorder(),
@@ -207,6 +212,7 @@ abstract final class AppTheme {
             iconColor: ink,
             iconSize: standardIconSize,
             textStyle: _buttonTextStyle,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           ).copyWith(
             overlayColor: WidgetStatePropertyAll(
               bottomBarGold.withValues(alpha: 0.30),

@@ -1847,7 +1847,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                                         height: 40,
                                         child: Padding(
                                           padding: const EdgeInsets.only(
-                                            left: 18,
+                                            left: 16,
                                             right: 10,
                                           ),
                                           child: Row(
@@ -1865,7 +1865,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                                                       TextOverflow.ellipsis,
                                                   style: Theme.of(
                                                     context,
-                                                  ).textTheme.bodySmall,
+                                                  ).textTheme.bodyMedium,
                                                 ),
                                               ),
                                             ],
@@ -2368,7 +2368,7 @@ class _PrimaryBottomBar extends StatelessWidget {
   );
 }
 
-class _SidebarItem extends StatelessWidget {
+class _SidebarItem extends StatefulWidget {
   const _SidebarItem({
     required this.icon,
     required this.label,
@@ -2383,28 +2383,62 @@ class _SidebarItem extends StatelessWidget {
   final bool selected;
 
   @override
+  State<_SidebarItem> createState() => _SidebarItemState();
+}
+
+class _SidebarItemState extends State<_SidebarItem> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) => Tooltip(
-    message: collapsed ? label : '',
-    child: ListTile(
-      leading: Icon(icon, size: AppTheme.standardIconSize),
-      title: collapsed
-          ? null
-          : Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: AppTheme.navBarFontSize,
-                color: AppTheme.ink,
-              ),
+    message: widget.collapsed ? widget.label : '',
+    child: Semantics(
+      button: true,
+      selected: widget.selected,
+      label: widget.label,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 100),
+            width: double.infinity,
+            height: 48,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            color: widget.selected
+                ? AppTheme.bottomBarGold
+                : _hovered
+                ? AppTheme.goldHover
+                : Colors.transparent,
+            child: Row(
+              children: [
+                Icon(widget.icon, size: AppTheme.standardIconSize),
+                if (!widget.collapsed) ...[
+                  const SizedBox(width: 32),
+                  Expanded(
+                    child: Text(
+                      widget.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: AppTheme.navBarFontSize,
+                        color: AppTheme.ink,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
-      onTap: onTap,
-      dense: true,
-      minLeadingWidth: collapsed ? 0 : 40,
-      selected: selected,
-      selectedColor: AppTheme.ink,
-      selectedTileColor: AppTheme.bottomBarGold,
-      hoverColor: selected ? Colors.transparent : AppTheme.goldHover,
+          ),
+        ),
+      ),
     ),
   );
 }
@@ -2460,7 +2494,7 @@ class _BottomDestination extends StatelessWidget {
   }
 }
 
-class _TopAction extends StatelessWidget {
+class _TopAction extends StatefulWidget {
   const _TopAction({
     required this.icon,
     required this.label,
@@ -2473,6 +2507,13 @@ class _TopAction extends StatelessWidget {
   final bool selected;
 
   @override
+  State<_TopAction> createState() => _TopActionState();
+}
+
+class _TopActionState extends State<_TopAction> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final compact = constraints.maxWidth < 136;
@@ -2481,47 +2522,43 @@ class _TopAction extends StatelessWidget {
           screenSize.width < 600 || screenSize.height >= screenSize.width;
       return Semantics(
         button: true,
-        selected: selected,
-        label: label,
-        child: Material(
-          color: selected ? AppTheme.bottomBarGold : Colors.transparent,
-          child: InkWell(
-            onTap: onPressed,
-            focusColor: Colors.transparent,
-            hoverColor: selected ? Colors.transparent : AppTheme.goldHover,
-            highlightColor: selected
-                ? Colors.transparent
-                : AppTheme.bottomBarGold.withValues(alpha: 0.35),
-            splashColor: selected
-                ? Colors.transparent
-                : AppTheme.bottomBarGold.withValues(alpha: 0.30),
-            overlayColor: WidgetStateProperty.resolveWith((states) {
-              if (selected) return Colors.transparent;
-              if (states.contains(WidgetState.hovered)) {
-                return AppTheme.goldHover;
-              }
-              if (states.contains(WidgetState.pressed)) {
-                return AppTheme.bottomBarGold.withValues(alpha: 0.35);
-              }
-              return Colors.transparent;
-            }),
-            child: SizedBox.expand(
-              child: Center(
-                child: hideLabel
-                    ? Icon(icon, size: AppTheme.standardIconSize)
+        selected: widget.selected,
+        label: widget.label,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) {
+            if (!_hovered) setState(() => _hovered = true);
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 100),
+              color: widget.selected
+                  ? AppTheme.bottomBarGold
+                  : _hovered
+                  ? AppTheme.goldHover
+                  : Colors.transparent,
+              child: SizedBox.expand(
+                child: Center(
+                  child: hideLabel
+                    ? Icon(widget.icon, size: AppTheme.standardIconSize)
                     : compact
                     ? Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(icon, size: AppTheme.standardIconSize),
+                          Icon(widget.icon, size: AppTheme.standardIconSize),
                           const SizedBox(height: 1),
                           Text(
-                            label,
+                            widget.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 10,
-                              fontWeight: selected
+                              fontWeight: widget.selected
                                   ? FontWeight.w600
                                   : FontWeight.w500,
                             ),
@@ -2531,16 +2568,16 @@ class _TopAction extends StatelessWidget {
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(icon, size: AppTheme.standardIconSize),
+                          Icon(widget.icon, size: AppTheme.standardIconSize),
                           const SizedBox(width: 9),
                           Flexible(
                             child: Text(
-                              label,
+                              widget.label,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: AppTheme.navBarFontSize,
-                                fontWeight: selected
+                                fontWeight: widget.selected
                                     ? FontWeight.w600
                                     : FontWeight.w500,
                                 color: AppTheme.ink,
@@ -2549,6 +2586,7 @@ class _TopAction extends StatelessWidget {
                           ),
                         ],
                       ),
+                ),
               ),
             ),
           ),

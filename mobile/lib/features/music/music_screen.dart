@@ -1480,14 +1480,14 @@ class _MusicScreenState extends State<MusicScreen> {
   }
 
   Widget _buildMusicPreferenceResults() {
-    final query = _preferenceQuery.toLowerCase();
+    final query = _normalizeMusicTagSearch(_preferenceQuery);
     if (query.isEmpty) return const SizedBox.shrink();
     final optionsByKey = <String, String>{
       for (final tag in _musicPreferenceTags) tag.toLowerCase(): tag,
       for (final tag in _library.preferences) tag.toLowerCase(): tag,
     };
     final matchingOptions = optionsByKey.values
-        .where((tag) => tag.toLowerCase().contains(query))
+        .where((tag) => _matchesMusicTagSearch(tag, query))
         .toList();
     final options = matchingOptions
         .where(
@@ -1530,6 +1530,58 @@ class _MusicScreenState extends State<MusicScreen> {
               ),
             ),
     );
+  }
+
+  String _normalizeMusicTagSearch(String value) =>
+      value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+  bool _matchesMusicTagSearch(String tag, String normalizedQuery) {
+    final normalizedTag = _normalizeMusicTagSearch(tag);
+    if (normalizedTag.contains(normalizedQuery)) return true;
+    if (normalizedQuery.length < 4) return false;
+
+    for (var start = 0; start < normalizedTag.length; start++) {
+      for (final length in [
+        normalizedQuery.length - 1,
+        normalizedQuery.length,
+        normalizedQuery.length + 1,
+      ]) {
+        final end = start + length;
+        if (end <= normalizedTag.length &&
+            _isWithinOneEdit(
+              normalizedQuery,
+              normalizedTag.substring(start, end),
+            )) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  bool _isWithinOneEdit(String first, String second) {
+    if ((first.length - second.length).abs() > 1) return false;
+    var firstIndex = 0;
+    var secondIndex = 0;
+    var edits = 0;
+    while (firstIndex < first.length && secondIndex < second.length) {
+      if (first[firstIndex] == second[secondIndex]) {
+        firstIndex++;
+        secondIndex++;
+        continue;
+      }
+      if (++edits > 1) return false;
+      if (first.length > second.length) {
+        firstIndex++;
+      } else if (second.length > first.length) {
+        secondIndex++;
+      } else {
+        firstIndex++;
+        secondIndex++;
+      }
+    }
+    if (firstIndex < first.length || secondIndex < second.length) edits++;
+    return edits <= 1;
   }
 
   @override

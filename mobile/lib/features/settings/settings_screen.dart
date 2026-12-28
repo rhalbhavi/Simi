@@ -339,63 +339,59 @@ class _DateOfBirthCardState extends State<_DateOfBirthCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            onTap: _toggleExpanded,
-            borderRadius: BorderRadius.circular(24),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: Row(
-                children: [
-                  const SizedBox(width: 40, child: Icon(Icons.cake_outlined)),
-                  const SizedBox(width: 16),
-                  Expanded(child: Text('Date of Birth', style: headingStyle)),
-                  Icon(
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Column(
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.cake_outlined),
+                  title: Text('Date of Birth', style: headingStyle),
+                  trailing: Icon(
                     _expanded ? Icons.expand_less : Icons.expand_more,
                     color: _expanded ? const Color(0xFFF2C94C) : AppTheme.ink,
                   ),
-                ],
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: InkWell(
-              onTap: _expanded ? _cancelExpandedEdit : _toggleExpanded,
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 48),
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
+                  onTap: _toggleExpanded,
                 ),
-                decoration: BoxDecoration(
-                  color: _expanded ? AppTheme.goldSoft : Colors.white,
-                  border: Border.all(
-                    color: _expanded
-                        ? AppTheme.bottomBarGold
-                        : AppTheme.cardBorder,
-                  ),
+                InkWell(
+                  onTap: _expanded ? _cancelExpandedEdit : _toggleExpanded,
                   borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _expanded ? AppTheme.goldSoft : Colors.white,
+                      border: Border.all(
+                        color: _expanded
+                            ? AppTheme.bottomBarGold
+                            : AppTheme.cardBorder,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: _expanded
+                        ? Row(
+                            children: [
+                              const Icon(
+                                Icons.calendar_month_outlined,
+                                size: AppTheme.standardIconSize,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  'Select a month, day, year, or any combination',
+                                  style: selectedStyle,
+                                ),
+                              ),
+                            ],
+                          )
+                        : Text(value, style: selectedStyle),
+                  ),
                 ),
-                child: _expanded
-                    ? Row(
-                        children: [
-                          const Icon(
-                            Icons.calendar_month_outlined,
-                            size: AppTheme.standardIconSize,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              'Select a month, day, year, or any combination',
-                              style: selectedStyle,
-                            ),
-                          ),
-                        ],
-                      )
-                    : Text(value, style: selectedStyle),
-              ),
+              ],
             ),
           ),
           if (_expanded)

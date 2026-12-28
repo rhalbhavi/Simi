@@ -174,19 +174,20 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           SizedBox(
-            width: 122,
+            width: 138,
             height: 56,
             child: FilledButton(
               onPressed: () => Navigator.of(context).pop(false),
               style: FilledButton.styleFrom(
                 backgroundColor: AppTheme.cancelButton,
                 foregroundColor: AppTheme.ink,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
-              child: const Text('Not now'),
+              child: const Text('Not now', maxLines: 1, softWrap: false),
             ),
           ),
           SizedBox(
-            width: 122,
+            width: 138,
             height: 56,
             child: FilledButton(
               onPressed: () {
@@ -195,7 +196,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 // require the geolocation call to follow a user gesture.
                 unawaited(_loadDeviceLocation());
               },
-              child: const Text('Continue'),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+              child: const Text('Continue', maxLines: 1, softWrap: false),
             ),
           ),
         ],
