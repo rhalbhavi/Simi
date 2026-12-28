@@ -225,11 +225,17 @@ class _MusicScreenState extends State<MusicScreen> {
       _library.playlists.where((playlist) => playlist.isFavorite).firstOrNull;
 
   MusicLibrarySnapshot _withLikedSongsPlaylist(MusicLibrarySnapshot library) {
-    final index = library.playlists.indexWhere(
+    final playlists = library.playlists
+        .map(
+          (playlist) => playlist.isFavorite
+              ? playlist.copyWith(description: 'Brought together by Smara.')
+              : playlist,
+        )
+        .toList();
+    final index = playlists.indexWhere(
       (playlist) => playlist.name.trim().toLowerCase() == 'liked songs',
     );
     if (index >= 0) {
-      final playlists = [...library.playlists];
       playlists[index] = playlists[index].copyWith(
         description: 'Songs I have liked.',
         videoIds: library.likedVideoIds.toList(),
@@ -244,7 +250,7 @@ class _MusicScreenState extends State<MusicScreen> {
           description: 'Songs I have liked.',
           videoIds: library.likedVideoIds.toList(),
         ),
-        ...library.playlists,
+        ...playlists,
       ],
     );
   }
@@ -1641,30 +1647,24 @@ class _MusicScreenState extends State<MusicScreen> {
             label: const Text('New playlist'),
           ),
         ),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final gridWidth = constraints.maxWidth.clamp(0.0, 372.0).toDouble();
-            final cardWidth = (gridWidth - 12) / 2;
-            return Align(
-              alignment: Alignment.centerLeft,
-              child: SizedBox(
-                width: gridWidth,
-                child: GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _library.playlists.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                    mainAxisExtent: cardWidth + 110,
-                  ),
-                  itemBuilder: (context, index) =>
-                      _playlistCard(_library.playlists[index]),
-                ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: 392,
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _library.playlists.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: 300,
               ),
-            );
-          },
+              itemBuilder: (context, index) =>
+                  _playlistCard(_library.playlists[index]),
+            ),
+          ),
         ),
         const SizedBox(height: 20),
         _sectionHeading('Music with my People'),
@@ -2149,11 +2149,11 @@ class _MusicScreenState extends State<MusicScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      playlist.description.isEmpty
+                      playlist.isFavorite
+                          ? 'Brought together by Smara.'
+                          : playlist.description.isEmpty
                           ? '${songs.length} songs'
                           : playlist.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppTheme.ink.withValues(alpha: 0.78),
                       ),

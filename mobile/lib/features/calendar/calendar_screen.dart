@@ -297,7 +297,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 8),
+          padding: const EdgeInsets.fromLTRB(82, 20, 22, 8),
           child: Row(
             children: [
               Expanded(
@@ -320,26 +320,37 @@ class _CalendarScreenState extends State<CalendarScreen> {
               : ListView(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
                   children: [
-                    CalendarDatePicker(
-                      initialDate: _selectedDate,
-                      firstDate: DateTime(1900, 1, 1),
-                      lastDate: DateTime(2200, 12, 31),
-                      currentDate: DateTime.now(),
-                      onDateChanged: (date) =>
-                          setState(() => _selectedDate = date),
-                      onDisplayedMonthChanged: (date) {
-                        final maxDay = DateUtils.getDaysInMonth(
-                          date.year,
-                          date.month,
-                        );
-                        setState(() {
-                          _selectedDate = DateTime(
+                    Theme(
+                      data: Theme.of(context).copyWith(
+                        datePickerTheme: Theme.of(context).datePickerTheme.copyWith(
+                          todayBackgroundColor:
+                              const WidgetStatePropertyAll(Colors.black),
+                          todayForegroundColor:
+                              const WidgetStatePropertyAll(Colors.white),
+                          todayBorder: const BorderSide(color: Colors.black),
+                        ),
+                      ),
+                      child: CalendarDatePicker(
+                        initialDate: _selectedDate,
+                        firstDate: DateTime(1900, 1, 1),
+                        lastDate: DateTime(2200, 12, 31),
+                        currentDate: DateTime.now(),
+                        onDateChanged: (date) =>
+                            setState(() => _selectedDate = date),
+                        onDisplayedMonthChanged: (date) {
+                          final maxDay = DateUtils.getDaysInMonth(
                             date.year,
                             date.month,
-                            _selectedDate.day.clamp(1, maxDay).toInt(),
                           );
-                        });
-                      },
+                          setState(() {
+                            _selectedDate = DateTime(
+                              date.year,
+                              date.month,
+                              _selectedDate.day.clamp(1, maxDay).toInt(),
+                            );
+                          });
+                        },
+                      ),
                     ),
                     for (final conflict in _conflicts)
                       Card(

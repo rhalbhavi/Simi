@@ -147,6 +147,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   double _speechRate = 0.5;
   final List<RecallStoryConflict> _storyConflicts = [];
   bool _settingsChild = false;
+  String? _settingsChildBackPage;
   GentleRecallContext? _currentRecallContext;
   bool _locationPromptHandled = false;
   bool _galleryAccessPromptHandled = false;
@@ -1638,7 +1639,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         onRemindersChanged: _updateReminders,
         medications: _medications,
         onMedicationsChanged: _updateMedications,
-        onOpenCalendar: () => _openSettingsChild('Calendar'),
+        onOpenCalendar: _openCalendarFromReminders,
         initialEditReminderId: _pendingHomeReminderEditId,
         onInitialEditHandled: () =>
             setState(() => _pendingHomeReminderEditId = null),
@@ -1667,7 +1668,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           backgroundColor: AppTheme.screenTint,
           leading: IconButton(
             tooltip: 'Back to Settings',
-            onPressed: _backToSettings,
+            onPressed: _backFromSettingsChild,
             icon: const Icon(Icons.arrow_back),
           ),
           title: const Text('Caregiver Dashboard'),
@@ -2013,7 +2014,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
                           2,
-                          _settingsChild ? 72 : 0,
+                          _settingsChild &&
+                                  _topPage != 'Calendar' &&
+                                  _topPage != 'Accessibility' &&
+                                  _topPage != 'Voice'
+                              ? 72
+                              : 0,
                           2,
                           0,
                         ),
@@ -2025,7 +2031,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                         top: 10,
                         left: 12,
                         child: FilledButton(
-                          onPressed: _backToSettings,
+                          onPressed: _backFromSettingsChild,
                           style: FilledButton.styleFrom(
                             backgroundColor: AppTheme.bottomBarGold,
                             foregroundColor: AppTheme.ink,
@@ -2034,7 +2040,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                           ),
                           child: const Icon(
                             Icons.arrow_back,
-                            semanticLabel: 'Back to Settings',
+                            semanticLabel: 'Back',
                           ),
                         ),
                       ),
@@ -2159,6 +2165,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   void _openSecondary(String title) => setState(() {
     _settingsChild = false;
+    _settingsChildBackPage = null;
     _topPage = title;
   });
 
@@ -2166,6 +2173,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _activeMusicTrack = null;
     _musicPlayerExpanded = false;
     _settingsChild = true;
+    _settingsChildBackPage = 'Settings';
     _topPage = 'Caregiver Dashboard';
   });
 
@@ -2181,12 +2189,20 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   void _openSettingsChild(String title) => setState(() {
     _settingsChild = true;
+    _settingsChildBackPage = 'Settings';
     _topPage = title;
   });
 
-  void _backToSettings() => setState(() {
+  void _openCalendarFromReminders() => setState(() {
+    _settingsChild = true;
+    _settingsChildBackPage = 'Reminders';
+    _topPage = 'Calendar';
+  });
+
+  void _backFromSettingsChild() => setState(() {
     _settingsChild = false;
-    _topPage = 'Settings';
+    _topPage = _settingsChildBackPage ?? 'Settings';
+    _settingsChildBackPage = null;
   });
 }
 

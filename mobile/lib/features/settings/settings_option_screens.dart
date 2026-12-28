@@ -16,7 +16,13 @@ class AccessibilitySettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
     children: [
-      Text('Accessibility', style: Theme.of(context).textTheme.headlineMedium),
+      Padding(
+        padding: const EdgeInsets.only(left: 60),
+        child: Text(
+          'Accessibility',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+      ),
       const SizedBox(height: 16),
       Card(
         child: Padding(
@@ -83,7 +89,10 @@ class VoiceSettingsScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
       children: [
-        Text('Voice', style: Theme.of(context).textTheme.headlineMedium),
+        Padding(
+          padding: const EdgeInsets.only(left: 60),
+          child: Text('Voice', style: Theme.of(context).textTheme.headlineMedium),
+        ),
         const SizedBox(height: 16),
         Card(
           child: Padding(

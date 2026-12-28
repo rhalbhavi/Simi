@@ -30,7 +30,7 @@ class MusicRepository {
                 MusicPlaylist(
                   id: _uuid.v4(),
                   name: 'My Favorite Songs',
-                  description: 'Songs I enjoy, brought together in one place.',
+                  description: 'Brought together by Smara.',
                   isFavorite: true,
                 ),
               ],
