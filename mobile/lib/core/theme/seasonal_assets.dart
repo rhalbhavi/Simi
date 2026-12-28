@@ -10,6 +10,8 @@ class SeasonalAssets {
   static String _path(String prefix, {DateTime? date}) {
     final today = date ?? DateTime.now();
     final suffix = switch (today.month) {
+      12 when today.day == 31 => 'newyear',
+      1 when today.day == 1 => 'newyear',
       12 when today.day >= 21 && today.day <= 27 => 'christmas',
       10 when today.day >= 25 && today.day <= 31 => 'halloween',
       _ => 'default',
