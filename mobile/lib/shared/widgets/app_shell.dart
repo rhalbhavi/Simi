@@ -2416,7 +2416,7 @@ class _SidebarItemState extends State<_SidebarItem> {
                 ? AppTheme.bottomBarGold
                 : _hovered
                 ? AppTheme.goldHover
-                : Colors.transparent,
+                : AppTheme.screenTint,
             child: Row(
               children: [
                 Icon(widget.icon, size: AppTheme.standardIconSize),
@@ -2465,7 +2465,7 @@ class _BottomDestination extends StatelessWidget {
       color: selected ? AppTheme.goldSoft : Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        hoverColor: AppTheme.bottomBarGold,
+        hoverColor: AppTheme.goldSoft,
         child: SizedBox.expand(
           child: Center(
             child: Column(
@@ -2541,7 +2541,7 @@ class _TopActionState extends State<_TopAction> {
                   ? AppTheme.bottomBarGold
                   : _hovered
                   ? AppTheme.goldHover
-                  : Colors.transparent,
+                  : AppTheme.screenTint,
               child: SizedBox.expand(
                 child: Center(
                   child: hideLabel
